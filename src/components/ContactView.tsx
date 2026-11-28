@@ -89,8 +89,6 @@ export const ContactView: React.FC<ContactViewProps> = ({ preselectedService }) 
       return;
     }
 
-    // Interfaz preparada para integrar posteriormente el envío real al endpoint configurado.
-    // No se simula un envío exitoso ni se muestran confirmaciones falsas.
     setErrors({});
     setPreparedPayload({ ...form });
   };
@@ -146,30 +144,40 @@ export const ContactView: React.FC<ContactViewProps> = ({ preselectedService }) 
   };
 
   return (
-    <section className="py-14 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl space-y-4 pb-10 border-b border-[#E8D9C5]">
-          <p className="text-xs font-mono text-[#347F9D]">Canales de atención</p>
-          <h1 className="font-display font-bold text-3xl sm:text-4xl text-[#43352F] tracking-tight [text-wrap:balance]">
-            Inicia una conversación o solicita tu cotización
-          </h1>
-          <p className="text-base text-[#292725]/80 leading-relaxed">
-            Elige contacto directo por WhatsApp o completa el formulario con los datos de tu
-            proyecto para preparar el alcance inicial.
-          </p>
+    <div>
+      {/* Cabecera editorial */}
+      <section className="studio-grid-bg border-b border-[#E8D9C5] py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8 space-y-4">
+              <p className="text-xs font-mono text-[#347F9D]">Contacto comercial</p>
+              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-[#43352F] tracking-tight leading-[1.03] [text-wrap:balance]">
+                Inicia una conversación o solicita tu cotización
+              </h1>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="text-base text-[#292725]/80 leading-relaxed">
+                Elige atención directa por WhatsApp o estructura tu requerimiento en el
+                formulario de cotización.
+              </p>
+            </div>
+          </div>
         </div>
+      </section>
 
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Vía 1: WhatsApp directo */}
-          <div className="lg:col-span-5 bg-[#FFFDF8] border border-[#E8D9C5] rounded-xl p-6 sm:p-7 space-y-6">
-            <div className="space-y-2">
-              <p className="text-xs font-mono text-[#78866A]">Vía directa</p>
-              <h2 className="font-display font-semibold text-2xl text-[#43352F]">
+      {/* Mesa de contacto en contraste */}
+      <section className="py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Vía 1: WhatsApp directo sobre Carbón oscuro */}
+          <div className="lg:col-span-5 bg-[#292725] text-[#FFFDF8] rounded-2xl p-7 sm:p-8 space-y-6">
+            <div className="space-y-2 pb-5 border-b border-[#43352F]">
+              <p className="text-xs font-mono text-[#A0B85B]">Vía directa</p>
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#FFFFFF]">
                 WhatsApp directo
               </h2>
-              <p className="text-sm text-[#292725]/80 leading-relaxed">
-                Prepara tu mensaje con el servicio que te interesa y abre la conversación directa
-                cuando el número comercial esté enlazado.
+              <p className="text-sm text-[#E8D9C5]/85 leading-relaxed">
+                Prepara tu mensaje inicial y abre conversación directa una vez configurado el
+                número oficial de contacto.
               </p>
             </div>
 
@@ -177,7 +185,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ preselectedService }) 
               <div>
                 <label
                   htmlFor="wa-topic"
-                  className="block text-xs font-medium text-[#43352F] mb-1.5"
+                  className="block text-xs font-medium text-[#E8D9C5] mb-1.5"
                 >
                   Servicio de interés
                 </label>
@@ -185,7 +193,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ preselectedService }) 
                   id="wa-topic"
                   value={waTopic}
                   onChange={(e) => setWaTopic(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E8D9C5] bg-[#F7F1E8] text-sm text-[#292725] focus:outline-none focus:border-[#173B53]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#43352F] bg-[#1F1D1B] text-sm text-[#FFFDF8] focus:outline-none focus:border-[#82C4D9]"
                 >
                   {SERVICES.map((s) => (
                     <option key={s.id} value={s.title}>
@@ -205,7 +213,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ preselectedService }) 
               <div>
                 <label
                   htmlFor="wa-note"
-                  className="block text-xs font-medium text-[#43352F] mb-1.5"
+                  className="block text-xs font-medium text-[#E8D9C5] mb-1.5"
                 >
                   Mensaje breve (opcional)
                 </label>
@@ -215,14 +223,14 @@ export const ContactView: React.FC<ContactViewProps> = ({ preselectedService }) 
                   value={waNote}
                   onChange={(e) => setWaNote(e.target.value)}
                   placeholder="Ej. Necesitamos catálogo en línea para nuestro negocio..."
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#E8D9C5] bg-[#F7F1E8] text-sm text-[#292725] placeholder:text-[#43352F]/45 focus:outline-none focus:border-[#173B53]"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-[#43352F] bg-[#1F1D1B] text-sm text-[#FFFDF8] placeholder:text-[#B5A18C]/60 focus:outline-none focus:border-[#82C4D9]"
                 />
               </div>
 
               <button
                 type="button"
                 onClick={handleWhatsAppAction}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#78866A] text-[#FFFDF8] text-sm font-medium hover:bg-[#667359] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-[#83A94B] text-[#FFFFFF] text-sm font-medium hover:bg-[#73963F] transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 Iniciar conversación por WhatsApp
@@ -233,24 +241,24 @@ export const ContactView: React.FC<ContactViewProps> = ({ preselectedService }) 
             {waConfigNotice && (
               <div
                 role="status"
-                className="p-4 rounded-lg border border-[#B5A18C] bg-[#F7F1E8] space-y-3 text-xs text-[#43352F]"
+                className="p-4 rounded-xl border border-[#43352F] bg-[#1F1D1B] space-y-3 text-xs text-[#E8D9C5]"
               >
-                <p className="font-semibold">
+                <p className="font-semibold text-[#FFFFFF]">
                   Canal WhatsApp preparado para enlace comercial
                 </p>
-                <p className="text-[#292725]/80 leading-relaxed">
+                <p className="text-[#E8D9C5]/80 leading-relaxed">
                   No se muestra un número ficticio. Para activar la apertura automática, configura
                   el número oficial en{' '}
-                  <code className="font-mono text-[#173B53]">whatsappPhoneE164</code>. Mientras
-                  tanto, puedes copiar el borrador generado:
+                  <code className="font-mono text-[#82C4D9]">whatsappPhoneE164</code>. Puedes
+                  copiar el mensaje preparado:
                 </p>
-                <pre className="p-3 rounded bg-[#FFFDF8] border border-[#E8D9C5] text-[11px] font-mono whitespace-pre-wrap text-[#292725]">
+                <pre className="p-3 rounded bg-[#292725] border border-[#43352F] text-[11px] font-mono whitespace-pre-wrap text-[#FFFDF8]">
                   {buildWhatsappDraft()}
                 </pre>
                 <button
                   type="button"
                   onClick={copyWhatsappDraft}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#173B53] text-[#173B53] font-medium hover:bg-[#173B53] hover:text-[#FFFDF8] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#82C4D9] text-[#82C4D9] font-medium hover:bg-[#82C4D9] hover:text-[#12364A] transition-colors"
                 >
                   {copiedWaText ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   {copiedWaText ? 'Borrador copiado' : 'Copiar mensaje'}
@@ -260,14 +268,14 @@ export const ContactView: React.FC<ContactViewProps> = ({ preselectedService }) 
           </div>
 
           {/* Vía 2: Formulario de cotización */}
-          <div className="lg:col-span-7 bg-[#FFFDF8] border border-[#E8D9C5] rounded-xl p-6 sm:p-8">
+          <div className="lg:col-span-7 bg-[#FFFDF8] border border-[#E8D9C5] rounded-2xl p-7 sm:p-9">
             <div className="space-y-2 pb-6 border-b border-[#E8D9C5]">
               <p className="text-xs font-mono text-[#347F9D]">Formulario estructurado</p>
-              <h2 className="font-display font-semibold text-2xl text-[#43352F]">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#43352F]">
                 Formulario de cotización
               </h2>
               <p className="text-sm text-[#292725]/80">
-                Campos validados y preparados para conectar con el envío real del sitio.
+                Interfaz validada y lista para conectar con el envío real del proyecto.
               </p>
             </div>
 
@@ -429,7 +437,6 @@ export const ContactView: React.FC<ContactViewProps> = ({ preselectedService }) 
               </div>
             </form>
 
-            {/* Estado honesto: interfaz validada y preparada sin simular envío */}
             {preparedPayload && (
               <div
                 role="status"
@@ -439,14 +446,12 @@ export const ContactView: React.FC<ContactViewProps> = ({ preselectedService }) 
                   <h3 className="font-display font-semibold text-base text-[#12364A]">
                     Datos validados y listos para integración de envío
                   </h3>
-                  <span className="text-xs font-mono text-[#347F9D]">
-                    Sin envío simulado
-                  </span>
+                  <span className="text-xs font-mono text-[#347F9D]">Sin envío simulado</span>
                 </div>
                 <p className="text-xs text-[#292725]/80 leading-relaxed">
                   Tu solicitud fue validada correctamente en la interfaz, pero aún no se conecta
-                  un servidor de envío definitivo. Aquí tienes el paquete estructurado listo para
-                  transmitirse a <code className="font-mono">{CONTACT_INTEGRATION_CONFIG.quoteEndpoint}</code>:
+                  un servidor de envío definitivo. Paquete listo para{' '}
+                  <code className="font-mono">{CONTACT_INTEGRATION_CONFIG.quoteEndpoint}</code>:
                 </p>
                 <pre className="p-3.5 rounded-lg bg-[#FFFDF8] border border-[#E8D9C5] text-xs font-mono text-[#292725] overflow-x-auto">
                   {JSON.stringify(preparedPayload, null, 2)}
@@ -481,7 +486,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ preselectedService }) 
             )}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };
