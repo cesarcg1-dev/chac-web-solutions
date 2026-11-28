@@ -14,7 +14,7 @@ Los cambios visuales deben respetar `Docs/ESTILOS.md`. Los cambios de textos o d
 
 ## 2. Estado general
 
-Hay seis mejoras registradas: dos hechas y cuatro pendientes. M-01 resolvió el conflicto de dependencias del arranque y M-02 completó la documentación inicial el 2026-11-27. M-03 a M-06 siguen pendientes; ninguna implica cambiar el sitio sin autorización.
+Hay siete mejoras registradas: tres hechas y cuatro pendientes. M-01 resolvió el conflicto de dependencias del arranque, M-02 completó la documentación inicial y M-07 publicó los datos reales en el pie de página el 2026-11-27. M-03 a M-06 siguen pendientes; ninguna implica cambiar el sitio sin autorización.
 
 ## 3. Lista de mejoras
 
@@ -26,6 +26,7 @@ Hay seis mejoras registradas: dos hechas y cuatro pendientes. M-01 resolvió el 
 |M-04|Definir el número oficial de WhatsApp y asignarlo a `whatsappPhoneE164` en `src/data/studioData.ts`.|Media|Pendiente|
 |M-05|Decidir si se implementa la capacidad `MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API` declarada en `metadata.json` o si se retira la declaración; también revisar `express`, `dotenv` y `@google/genai`, declarados pero sin uso en `src/`.|Baja|Pendiente|
 |M-06|Sustituir `__dirname` por `import.meta.dirname` en `vite.config.ts` para eliminar el aviso del cargador nativo de Vite 8.|Baja|Pendiente|
+|M-07|Crear `Docs/DATOSREALES.md` con los datos reales de contacto y mostrarlos en el pie de página.|Media|Hecha|
 
 ## 4. Detalle de las mejoras hechas
 
@@ -39,7 +40,13 @@ Hay seis mejoras registradas: dos hechas y cuatro pendientes. M-01 resolvió el 
 
 Se crearon `README.md`, `RUNBOOK.md` y los siete documentos de `Docs/` tomando como plantilla la estructura de `mi-notion-local`. El contenido se adaptó al estado real de este proyecto; no se copiaron textos de PocketBase, BlockNote ni datos de otro negocio.
 
-**Prueba:** revisión de enlaces internos y verificación de que cada documento coincides con el código revisado.
+**Prueba:** revisión de enlaces internos y verificación de que cada documento coincide con el código revisado.
+
+### M-07 — Datos reales en el pie de página
+
+Se adaptó el `DATOSREALES.md` copiado de 16Wood a este proyecto: ahora identifica a Chac Web Solutions y conserva los datos reales de contacto. Se agregó `CONTACT_DETAILS` en `src/data/studioData.ts` y `src/components/Footer.tsx` muestra WhatsApp (`https://wa.me/5281111917150`), correo (`mailto:cesarcg1@gmail.com`) y dirección. El formulario de Contacto no se tocó: `whatsappPhoneE164` sigue vacío y M-04 continúa pendiente.
+
+**Prueba:** `npm run lint` y `npm run build` sin errores; el pie de página muestra los tres datos con sus enlaces. Ver detalle en `Docs/CHANGELOG.md`.
 
 ## 5. Detalle de las mejoras pendientes
 
@@ -64,7 +71,7 @@ Durante `npm run build` aparece un aviso no bloqueante: el `vite.config.ts` usa 
 1. La etapa 02 del roadmap quedó completada; la 03 sigue pendiente.
 2. Las mejoras M-03 a M-06 no se implementan sin instrucción de César.
 3. Cada mejora terminada se marca como **Hecha** aquí y se registra en `Docs/CHANGELOG.md`.
-4. Si aparece una mejora nueva, se agrega al final de la tabla con el siguiente número M-07 en adelante.
+4. Si aparece una mejora nueva, se agrega al final de la tabla con el siguiente número M-08 en adelante.
 5. Toda mejora debe terminar con una prueba: `npm run lint`, `npm run build`, una comprobación HTTP o una revisión en el navegador con **Ctrl+F5**.
 
 ---

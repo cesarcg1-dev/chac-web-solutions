@@ -1,6 +1,7 @@
 import React from 'react';
+import { Mail, MapPin, MessageCircle } from 'lucide-react';
 import { ChacLogo } from './ChacLogo';
-import { NAV_ITEMS, ViewId } from '../data/studioData';
+import { CONTACT_DETAILS, NAV_ITEMS, ViewId } from '../data/studioData';
 
 interface FooterProps {
   onNavigate: (view: ViewId) => void;
@@ -48,25 +49,59 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBrandKit }) =>
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-4">
-            <h2 className="text-xs font-mono tracking-wider text-[#B5A18C]">
-              Identidad y cotización
-            </h2>
-            <div className="flex flex-col items-start gap-2.5 text-sm">
-              <button
-                type="button"
-                onClick={() => onNavigate('contacto')}
-                className="text-[#82C4D9] hover:text-[#FFFFFF] transition-colors font-medium"
-              >
-                Solicitar cotización
-              </button>
-              <button
-                type="button"
-                onClick={onOpenBrandKit}
-                className="text-[#E8D9C5]/85 hover:text-[#FFFFFF] transition-colors"
-              >
-                Ver variantes de logotipo (Brand Kit)
-              </button>
+          <div className="md:col-span-3 space-y-5">
+            <div>
+              <h2 className="text-xs font-mono tracking-wider text-[#B5A18C]">
+                Contacto
+              </h2>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <a
+                    href={`https://wa.me/${CONTACT_DETAILS.whatsappE164}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-start gap-2 text-[#82C4D9] hover:text-[#FFFFFF] transition-colors font-medium"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{CONTACT_DETAILS.whatsappDisplay}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={`mailto:${CONTACT_DETAILS.email}`}
+                    className="inline-flex items-start gap-2 text-[#E8D9C5]/85 hover:text-[#FFFFFF] transition-colors break-all"
+                  >
+                    <Mail className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{CONTACT_DETAILS.email}</span>
+                  </a>
+                </li>
+                <li className="flex items-start gap-2 text-[#E8D9C5]/85">
+                  <MapPin className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{CONTACT_DETAILS.address}</span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-xs font-mono tracking-wider text-[#B5A18C]">
+                Identidad y cotización
+              </h2>
+              <div className="mt-4 flex flex-col items-start gap-2.5 text-sm">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contacto')}
+                  className="text-[#82C4D9] hover:text-[#FFFFFF] transition-colors font-medium"
+                >
+                  Solicitar cotización
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenBrandKit}
+                  className="text-[#E8D9C5]/85 hover:text-[#FFFFFF] transition-colors"
+                >
+                  Ver variantes de logotipo (Brand Kit)
+                </button>
+              </div>
             </div>
           </div>
         </div>

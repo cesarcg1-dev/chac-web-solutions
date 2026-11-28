@@ -267,7 +267,18 @@ export const TIERRA_MODERNA_PALETTE = [
   { name: 'Mostaza', hex: '#D6A94D', role: 'Énfasis sutil complementario' },
 ];
 
-// Configuración preparada para integración posterior sin inventar números ni correos.
+// Datos reales de contacto publicados en el pie de página. Fuente: Docs/DATOSREALES.md.
+export const CONTACT_DETAILS = {
+  name: 'Cesar Cabrera',
+  whatsappDisplay: '811 1917 150',
+  whatsappE164: '5281111917150',
+  email: 'cesarcg1@gmail.com',
+  address:
+    'Emancipacion Proletaria No. 1835, Colonia CROC, Monterrey, Nuevo León, México',
+};
+
+// Configuración preparada para integración posterior.
+// whatsappPhoneE164 sigue vacío: activar ese canal en Contacto es la mejora M-04.
 export const CONTACT_INTEGRATION_CONFIG = {
   whatsappPhoneE164: '', // Asignar aquí el número oficial sin "+" (ej. "521...") al publicar
   quoteEndpoint: '/api/cotizacion', // Endpoint preparado para integración en servidor

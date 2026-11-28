@@ -8,7 +8,7 @@
 
 Los cinco proyectos del portafolio están marcados como `Demostrativo`. Sus nombres, productos y maquetas sirven para mostrar capacidades, no para atribuirse clientes reales.
 
-No hay teléfono, correo ni datos comerciales reales en el código. `CONTACT_INTEGRATION_CONFIG` mantiene `whatsappPhoneE164` vacío y `quoteEndpoint` como destino previsto, sin solicitudes implementadas. `.env.example` contiene solo marcadores de posición. No se crea `DATOSREALES.md` porque no hay datos reales que inventariar.
+Los datos reales de contacto están en `Docs/DATOSREALES.md` y se publican en el pie de página desde `CONTACT_DETAILS`: WhatsApp `811 1917 150`, correo `cesarcg1@gmail.com` y dirección en Monterrey. `CONTACT_INTEGRATION_CONFIG` mantiene `whatsappPhoneE164` vacío y `quoteEndpoint` como destino previsto, sin solicitudes implementadas. `.env.example` contiene solo marcadores de posición.
 
 ## 2. Identidad y metadatos
 
@@ -155,6 +155,7 @@ Toda la información editable del sitio vive en `src/data/studioData.ts`:
 |`ABOUT_PILLARS`|Cinco principios de trabajo.|
 |`AZUL_PROFESIONAL_PALETTE`|Siete colores del logotipo.|
 |`TIERRA_MODERNA_PALETTE`|Diez colores generales del sitio.|
+|`CONTACT_DETAILS`|Datos reales del pie de página: nombre, WhatsApp, correo y dirección; fuente: `Docs/DATOSREALES.md`.|
 |`CONTACT_INTEGRATION_CONFIG`|`whatsappPhoneE164` vacío y `quoteEndpoint` con valor `/api/cotizacion`.|
 
 ## 6. Imágenes locales

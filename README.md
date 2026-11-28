@@ -45,7 +45,7 @@ Este es el único `README.md` vigente del proyecto. Para instalar, arrancar, det
 - No hay backend, base de datos, inicio de sesión ni credenciales versionadas. `.env.example` es solo una plantilla con marcadores de posición.
 - `metadata.json` declara la capacidad `MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API`, pero en `src/` no hay código que la implemente. Queda registrado en `Docs/MEJORAS.md`.
 - Repositorio Git en rama `main`. Los cambios de dependencia y la documentación inicial quedan registrados en `Docs/CHANGELOG.md`.
-- No se crea `DATOSREALES.md`: en el código no hay teléfono, correo ni datos comerciales reales que documentar.
+- `Docs/DATOSREALES.md` reúne los datos reales de contacto (Cesar Cabrera, WhatsApp `811 1917 150`, correo `cesarcg1@gmail.com` y dirección en Monterrey). Se muestran en el pie de página mediante `CONTACT_DETAILS` en `src/data/studioData.ts`.
 
 ## 4. Regla para herramientas de IA
 

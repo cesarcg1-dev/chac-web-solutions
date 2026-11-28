@@ -25,7 +25,7 @@ Documentos consultados:
 |`Docs/MEJORAS.md`|Tabla de mejoras con identificador, prioridad y estado.|
 |`Docs/CHANGELOG.md`|Formato de entrada con fecha, versión, cambios y pruebas.|
 |`Docs/REFERENCIAS.md`|Inventario de apoyos y convención de versiones.|
-|`DATOSREALES.md`|No se replicó: aquí no hay teléfono, correo ni datos comerciales reales.|
+|`DATOSREALES.md`|Se adaptó el archivo copiado de 16Wood a este proyecto; conserva el teléfono, el correo y la dirección usados en el pie.|
 
 La documentación se adaptó al estado real de este proyecto. No se copiaron nombres, rutas, versiones ni textos de PocketBase, BlockNote u otros proyectos de César.
 
