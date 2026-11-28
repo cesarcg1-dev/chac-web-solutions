@@ -1,0 +1,6 @@
+{
+  "name": "Chac Web Solutions",
+  "description": "Soluciones digitales para tu negocio. Desarrollo web, marketing digital, comercio electrónico y herramientas tecnológicas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
